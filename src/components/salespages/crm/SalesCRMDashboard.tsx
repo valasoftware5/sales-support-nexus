@@ -74,7 +74,7 @@ const SalesCRMDashboard = () => {
           <h1 className="text-2xl font-bold text-foreground">Sales Dashboard</h1>
           <p className="text-muted-foreground mt-1">Welcome back! Here's your sales overview.</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Button variant="outline" className="gap-2">
             <Calendar className="w-4 h-4" />
             This Month

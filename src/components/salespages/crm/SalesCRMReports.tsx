@@ -61,7 +61,7 @@ const SalesCRMReports = () => {
           <h1 className="text-2xl font-bold text-foreground">Reports & Analytics</h1>
           <p className="text-muted-foreground mt-1">Track your sales performance</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Select defaultValue="thisMonth">
             <SelectTrigger className="w-40">
               <SelectValue />

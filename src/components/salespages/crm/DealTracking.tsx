@@ -120,7 +120,7 @@ const DealTracking = () => {
           <h1 className="text-2xl font-bold text-foreground">Deal Tracking</h1>
           <p className="text-muted-foreground mt-1">Track and manage your sales deals</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <div className="flex bg-surface-2 rounded-lg p-1">
             <Button
               variant={viewMode === 'list' ? 'default' : 'ghost'}

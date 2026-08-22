@@ -105,10 +105,10 @@ export const CBOverview: React.FC = () => {
     const bot = allSessions.filter((s) => s.handled_by !== 'human').length;
     const human = allSessions.filter((s) => s.handled_by === 'human').length;
     const total = bot + human;
-    if (total === 0) return [{ name: 'Bot Resolved', value: 0, color: 'hsl(var(--primary))' }, { name: 'Human Resolved', value: 0, color: 'hsl(var(--accent-amber, 38 92% 50%))' }];
+    if (total === 0) return [{ name: 'Bot Resolved', value: 0, color: 'hsl(var(--primary))' }, { name: 'Human Resolved', value: 0, color: 'hsl(var(--chart-4))' }];
     return [
       { name: 'Bot Resolved', value: Math.round((bot / total) * 100), color: 'hsl(var(--primary))' },
-      { name: 'Human Resolved', value: Math.round((human / total) * 100), color: 'hsl(var(--accent-amber, 38 92% 50%))' },
+      { name: 'Human Resolved', value: Math.round((human / total) * 100), color: 'hsl(var(--chart-4))' },
     ];
   }, [allSessions]);
 
@@ -190,6 +190,7 @@ export const CBOverview: React.FC = () => {
                         contentStyle={{
                           backgroundColor: 'hsl(var(--card))',
                           border: '1px solid hsl(var(--border))',
+                          color: 'hsl(var(--foreground))',
                           borderRadius: '12px',
                           boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
                         }}

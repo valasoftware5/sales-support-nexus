@@ -96,15 +96,15 @@ export const SecureSalesSupportManagerDashboard: React.FC = () => {
       {/* Security Banner */}
       <div className="bg-primary/10 border-b border-primary/20 px-4 py-2">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             <Badge variant="outline" className="bg-primary/20 text-primary border-primary/30">
               <Shield className="h-3 w-3 mr-1" />
               SALES & SUPPORT MANAGER
             </Badge>
             <span className="text-sm font-mono text-muted-foreground">{valaId}</span>
           </div>
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2">
               <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/30">
                 <Lock className="h-3 w-3 mr-1" />
                 Finance BLOCKED

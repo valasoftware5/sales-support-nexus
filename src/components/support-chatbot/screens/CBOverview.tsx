@@ -105,10 +105,10 @@ export const CBOverview: React.FC = () => {
     const bot = allSessions.filter((s) => s.handled_by !== 'human').length;
     const human = allSessions.filter((s) => s.handled_by === 'human').length;
     const total = bot + human;
-    if (total === 0) return [{ name: 'Bot Resolved', value: 0, color: '#3b82f6' }, { name: 'Human Resolved', value: 0, color: '#f59e0b' }];
+    if (total === 0) return [{ name: 'Bot Resolved', value: 0, color: 'hsl(var(--primary))' }, { name: 'Human Resolved', value: 0, color: 'hsl(var(--accent-amber, 38 92% 50%))' }];
     return [
-      { name: 'Bot Resolved', value: Math.round((bot / total) * 100), color: '#3b82f6' },
-      { name: 'Human Resolved', value: Math.round((human / total) * 100), color: '#f59e0b' },
+      { name: 'Bot Resolved', value: Math.round((bot / total) * 100), color: 'hsl(var(--primary))' },
+      { name: 'Human Resolved', value: Math.round((human / total) * 100), color: 'hsl(var(--accent-amber, 38 92% 50%))' },
     ];
   }, [allSessions]);
 
@@ -183,13 +183,13 @@ export const CBOverview: React.FC = () => {
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={conversationsData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                      <XAxis dataKey="day" stroke="#94a3b8" fontSize={12} />
-                      <YAxis stroke="#94a3b8" fontSize={12} allowDecimals={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                      <XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                      <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} allowDecimals={false} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: '#fff',
-                          border: '1px solid #e2e8f0',
+                          backgroundColor: 'hsl(var(--card))',
+                          border: '1px solid hsl(var(--border))',
                           borderRadius: '12px',
                           boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
                         }}
@@ -198,10 +198,10 @@ export const CBOverview: React.FC = () => {
                       <Line
                         type="monotone"
                         dataKey="conversations"
-                        stroke="#3b82f6"
+                        stroke="hsl(var(--primary))"
                         strokeWidth={3}
-                        dot={{ fill: '#3b82f6', strokeWidth: 2, r: 4 }}
-                        activeDot={{ r: 6, fill: '#3b82f6' }}
+                        dot={{ fill: 'hsl(var(--primary))', strokeWidth: 2, r: 4 }}
+                        activeDot={{ r: 6, fill: 'hsl(var(--primary))' }}
                       />
                     </LineChart>
                   </ResponsiveContainer>
@@ -235,8 +235,8 @@ export const CBOverview: React.FC = () => {
                       <Tooltip
                         formatter={(value: number) => [`${value}%`, '']}
                         contentStyle={{
-                          backgroundColor: '#fff',
-                          border: '1px solid #e2e8f0',
+                          backgroundColor: 'hsl(var(--card))',
+                          border: '1px solid hsl(var(--border))',
                           borderRadius: '8px'
                         }}
                       />
@@ -268,18 +268,18 @@ export const CBOverview: React.FC = () => {
                 <div className="h-48">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={channelData} layout="vertical">
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
-                      <XAxis type="number" stroke="#94a3b8" fontSize={12} allowDecimals={false} />
-                      <YAxis dataKey="channel" type="category" stroke="#94a3b8" fontSize={12} width={100} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" horizontal={false} />
+                      <XAxis type="number" stroke="hsl(var(--muted-foreground))" fontSize={12} allowDecimals={false} />
+                      <YAxis dataKey="channel" type="category" stroke="hsl(var(--muted-foreground))" fontSize={12} width={100} />
                       <Tooltip
                         formatter={(value: number) => [`${value}`, 'Chats']}
                         contentStyle={{
-                          backgroundColor: '#fff',
-                          border: '1px solid #e2e8f0',
+                          backgroundColor: 'hsl(var(--card))',
+                          border: '1px solid hsl(var(--border))',
                           borderRadius: '8px'
                         }}
                       />
-                      <Bar dataKey="chats" fill="#3b82f6" radius={[0, 6, 6, 0]} />
+                      <Bar dataKey="chats" fill="hsl(var(--primary))" radius={[0, 6, 6, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

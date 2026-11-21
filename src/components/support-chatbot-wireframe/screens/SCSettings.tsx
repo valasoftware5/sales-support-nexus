@@ -1,7 +1,7 @@
 /**
  * SETTINGS SCREEN
  */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Settings, Bell, Shield, Bot, Save, Key, Globe } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -14,7 +14,37 @@ import {
 } from '@/components/ui/select';
 import { toast } from 'sonner';
 
+const hslTokenToHex = (token: string): string | null => {
+  const [hueValue, saturationValue, lightnessValue] = token.trim().split(/\s+/);
+  const hue = Number(hueValue);
+  const saturation = Number.parseFloat(saturationValue ?? '') / 100;
+  const lightness = Number.parseFloat(lightnessValue ?? '') / 100;
+
+  if (![hue, saturation, lightness].every(Number.isFinite)) return null;
+
+  const normalizedHue = ((hue % 360) + 360) % 360;
+  const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
+  const x = chroma * (1 - Math.abs(((normalizedHue / 60) % 2) - 1));
+  const match = lightness - chroma / 2;
+  const [red, green, blue] = normalizedHue < 60
+    ? [chroma, x, 0]
+    : normalizedHue < 120
+      ? [x, chroma, 0]
+      : normalizedHue < 180
+        ? [0, chroma, x]
+        : normalizedHue < 240
+          ? [0, x, chroma]
+          : normalizedHue < 300
+            ? [x, 0, chroma]
+            : [chroma, 0, x];
+
+  return `#${[red, green, blue]
+    .map((channel) => Math.round((channel + match) * 255).toString(16).padStart(2, '0'))
+    .join('')}`;
+};
+
 export const SCSettings: React.FC = () => {
+  const [widgetColor, setWidgetColor] = useState('');
   const [settings, setSettings] = useState({
     botName: 'Support Bot',
     welcomeMessage: 'Hello! How can I help you today?',
@@ -25,6 +55,13 @@ export const SCSettings: React.FC = () => {
     escalationAlerts: true,
     dailyReport: true,
   });
+
+  useEffect(() => {
+    const themeColor = hslTokenToHex(
+      getComputedStyle(document.documentElement).getPropertyValue('--primary'),
+    );
+    if (themeColor) setWidgetColor(themeColor);
+  }, []);
 
   const handleSave = () => {
     toast.success('Settings saved successfully');
@@ -127,8 +164,17 @@ export const SCSettings: React.FC = () => {
                 <div className="space-y-2">
                   <Label>Primary Color</Label>
                   <div className="flex gap-2">
-                    <Input type="color" defaultValue="#10b981" className="w-12 h-10 p-1" />
-                    <Input defaultValue="#10b981" className="flex-1" />
+                    <Input
+                      type="color"
+                      value={widgetColor}
+                      onChange={(event) => setWidgetColor(event.target.value)}
+                      className="w-12 h-10 p-1"
+                    />
+                    <Input
+                      value={widgetColor}
+                      onChange={(event) => setWidgetColor(event.target.value)}
+                      className="flex-1"
+                    />
                   </div>
                 </div>
                 <div className="space-y-2">

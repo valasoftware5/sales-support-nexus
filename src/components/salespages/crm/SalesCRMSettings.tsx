@@ -34,7 +34,7 @@ const SalesCRMSettings = () => {
       </div>
 
       <Tabs defaultValue="profile" className="space-y-6">
-        <TabsList className="bg-surface-2">
+        <TabsList className="bg-surface-2 w-full h-auto flex-wrap justify-start sm:w-auto sm:h-9 sm:flex-nowrap sm:justify-center">
           <TabsTrigger value="profile" className="gap-2">
             <User className="w-4 h-4" />
             Profile

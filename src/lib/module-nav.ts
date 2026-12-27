@@ -81,6 +81,7 @@ export const moduleNav: ModuleNavItem[] = [
     sections: [
       { id: "dashboard", label: "Dashboard" },
       { id: "leads", label: "Leads" },
+      { id: "ai-follow-up", label: "AI Follow-up" },
       { id: "customers", label: "Customers" },
       { id: "deals", label: "Deals" },
       { id: "tasks", label: "Tasks" },

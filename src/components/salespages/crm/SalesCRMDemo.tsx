@@ -8,6 +8,7 @@ import DealTracking from "./DealTracking";
 import TasksFollowups from "./TasksFollowups";
 import SalesCRMReports from "./SalesCRMReports";
 import SalesCRMSettings from "./SalesCRMSettings";
+import AILeadFollowup from "./AILeadFollowup";
 import { Loader2 } from "lucide-react";
 
 const SalesCRMContent = () => {
@@ -29,6 +30,8 @@ const SalesCRMContent = () => {
         return <SalesCRMDashboard />;
       case "leads":
         return <LeadManagement />;
+      case "ai-follow-up":
+        return <AILeadFollowup />;
       case "customers":
         return <CustomerManagement />;
       case "deals":
